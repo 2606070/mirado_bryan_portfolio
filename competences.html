@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compétences — Mirado Bryan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf8;
+      --text: #1c1c1c;
+      --muted: #6b6b6b;
+      --accent: #2b5be0;
+      --border: #e4e4e0;
+      --white: #ffffff;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); }
+    .nav-links a.active { font-weight: 600; }
+    .burger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 58px; left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 2rem 1.5rem;
+      flex-direction: column;
+      gap: 1.1rem;
+      z-index: 49;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 0.95rem; color: var(--muted); text-decoration: none; }
+    .mobile-menu a.active { color: var(--text); font-weight: 600; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+    }
+    /* MAIN */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+    main h1 {
+      font-family: 'Lora', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+    .info-block h3 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .info-block ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .info-block li {
+      font-size: 0.91rem;
+      color: #3a3a3a;
+      padding-left: 0.8rem;
+      position: relative;
+    }
+    .info-block li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+    .info-block li span {
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+    @media (max-width: 640px) {
+      .info-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+      main { padding: 2.5rem 1.2rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Mirado Bryan</a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="competences.html" class="active">Skills</a></li>
+      <li><a href="projets.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">About</a>
+    <a href="competences.html" class="active">Skills</a>
+    <a href="projets.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <main>
+    <h1>Compétences</h1>
+    <div class="info-grid">
+      <div class="info-block">
+        <h3>Formation</h3>
+        <ul>
+          <li>2025-2026 : L1 en informatique - INSI </li>
+          <li>2024-2025 : Baccalauréat Série S (Assez Bien) - Educ Plus</li>
+          <li>2023-2024 : Baccalauréat Série A2 (Assez Bien) - Parc des princes</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>Connaissances informatiques</h3>
+        <ul>
+          <li>Programmation : Python, langage C</li>
+          <li>Système : Linux, Windows</li>
+          <li>Développement Web : HTML, CSS, JavaScript</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>Langues</h3>
+        <ul>
+          <li>Français <span>— bilingue</span></li>
+          <li>Anglais <span>— courant</span></li>
+          <li>Malgache <span>— langue maternelle</span></li>
+          <li>Espagnol <span>— niveau scolaire (A2)</span></li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>Outils bureautiques</h3>
+        <ul>
+          <li>Microsoft Word</li>
+          <li>Microsoft Excel</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        burger.classList.remove('open');
+        menu.classList.remove('open');
+      })
+    );
+  </script>
+</body>
+</html>

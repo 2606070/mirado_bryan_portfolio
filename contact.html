@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Mirado Bryan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf8;
+      --text: #1c1c1c;
+      --muted: #6b6b6b;
+      --accent: #2b5be0;
+      --border: #e4e4e0;
+      --white: #ffffff;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); }
+    .nav-links a.active { font-weight: 600; }
+    .burger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 58px; left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 2rem 1.5rem;
+      flex-direction: column;
+      gap: 1.1rem;
+      z-index: 49;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 0.95rem; color: var(--muted); text-decoration: none; }
+    .mobile-menu a.active { color: var(--text); font-weight: 600; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+    main h1 {
+      font-family: 'Lora', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .intro {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 1.4rem 0 2.5rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-block h3 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .contact-block a,
+    .contact-block p {
+      font-size: 0.93rem;
+      color: #3a3a3a;
+      text-decoration: none;
+    }
+    .contact-block a:hover { color: var(--accent); text-decoration: underline; }
+    .form-title {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 1.4rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    input, textarea {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.6rem 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 130px; }
+    .btn-send {
+      margin-top: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.6rem 1.4rem;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-send:hover { opacity: 0.85; }
+    .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
+    .msg-success {
+      display: none;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #1a7f4b;
+      background: #edfaf3;
+      border: 1px solid #b6ecd4;
+      border-radius: 5px;
+      padding: 0.7rem 1rem;
+    }
+    .msg-error {
+      display: none;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      padding: 0.7rem 1rem;
+    }
+    @media (max-width: 640px) {
+      main { padding: 2.5rem 1.2rem 4rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Mirado Bryan</a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="competences.html">Skills</a></li>
+      <li><a href="projets.html">Projects</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">About</a>
+    <a href="competences.html">Skills</a>
+    <a href="projets.html">Projects</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+  <main>
+    <h1>Contact</h1>
+    <p class="intro">N'hésitez pas à me contacter pour toute opportunité de stage ou collaboration.</p>
+    <div class="contact-grid">
+      <div class="contact-block">
+        <h3>Email</h3>
+        <a href="mailto:miradobryan5@gmail.com"><b>miradobryan5@gmail.com</b></a>
+      </div>
+      <div class="contact-block">
+        <h3>Téléphone</h3>
+        <a href="tel:+261033913897"><b>033 91 389 97</b></a>
+      </div>
+      <div class="contact-block">
+        <h3>Localisation</h3>
+        <p>IPS 59 Sakambahiny Atsinanana, Itaosy<br>Antananarivo, Madagascar</p>
+      </div>
+      <div class="contact-block">
+        <h3>Disponibilité</h3>
+        <p><b>Disponible pour un stage à partir du mois d'Août — 2025-2026 pout une durée d'un mois ou plus</b></p>
+      </div>
+    </div>
+    <p class="form-title">Envoyer un message</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" placeholder="Votre nom" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="votre@email.com" />
+      </div>
+      <div class="form-group full">
+        <label for="sujet">Sujet</label>
+        <input type="text" id="sujet" placeholder="Objet de votre message" />
+      </div>
+      <div class="form-group full">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Votre message..."></textarea>
+      </div>
+    </div>
+    <button class="btn-send" id="btnEnvoyer" onclick="envoyerMessage()">
+      Envoyer
+    </button>
+    <div class="msg-success" id="msgSuccess">Message envoyé avec succès ! Je vous répondrai bientôt.</div>
+    <div class="msg-error" id="msgError">Une erreur est survenue. Veuillez réessayer.</div>
+  </main>
+  <!-- Burger : script séparé, fonctionne même sans internet -->
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        burger.classList.remove('open');
+        menu.classList.remove('open');
+      })
+    );
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    if (typeof emailjs !== 'undefined') {
+      emailjs.init('WpkSYgIxL1rIn_xk6');
+    }
+    function envoyerMessage() {
+      const nom     = document.getElementById('nom').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const sujet   = document.getElementById('sujet').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const btn     = document.getElementById('btnEnvoyer');
+      const success = document.getElementById('msgSuccess');
+      const error   = document.getElementById('msgError');
+      success.style.display = 'none';
+      error.style.display   = 'none';
+      if (!nom || !email || !message) {
+        alert('Veuillez remplir au moins votre nom, email et message.');
+        return;
+      }
+      if (typeof emailjs === 'undefined') {
+        alert('Pas de connexion internet. Veuillez vous connecter pour envoyer le message.');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours...';
+      emailjs.send('service_2606070', 'template_czucihg', {
+        from_name:  nom,
+        from_email: email,
+        sujet:      sujet || 'Message depuis le portfolio',
+        message:    message
+      })
+      .then(() => {
+        success.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Envoyer';
+        document.getElementById('nom').value     = '';
+        document.getElementById('email').value   = '';
+        document.getElementById('sujet').value   = '';
+        document.getElementById('message').value = '';
+      })
+      .catch(() => {
+        error.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Envoyer';
+      });
+    }
+  </script>
+</body>
+</html>
